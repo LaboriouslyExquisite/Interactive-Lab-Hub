@@ -4,9 +4,9 @@
 
 The Frankenstein Heart is a walking sculpture that seeks human warmth. When someone holds out a hand or stands nearby, the sculpture can turn and walk toward the warmth. The team combined Jaclyn’s woven heart cage and first walking prototype, Viktor’s twelve-leg chassis, Demi’s heat-sensing and drive controls, and final assembly by Vasudha, Demi, and Viktor. The finished heart was tested with people outside the team.
 
-[V11 user test with people outside the team](videos/v11-visitor-hard-floor-test.mp4) · [Presentation floor run](videos/v11-showcase-floor-demo.mp4) · [Showcase video linked by Jaclyn](https://www.youtube.com/watch?v=UF-X_p3PvVo)
+[V11 user test with people outside the team](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-visitor-hard-floor-test.mp4) · [Presentation floor run](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-showcase-floor-demo.mp4) · [Showcase video linked by Jaclyn](https://www.youtube.com/watch?v=UF-X_p3PvVo)
 
-[Download the v11 print plates](design/v11/downloads/v11-print-plates.zip) · [Open the illustrated assembly guide](design/v11/ASSEMBLY_GUIDE.md)
+[Download the v11 print plates](https://github.com/LaboriouslyExquisite/Interactive-Lab-Hub/raw/743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/design/v11/downloads/v11-print-plates.zip) · [Open the illustrated assembly guide](design/v11/ASSEMBLY_GUIDE.md)
 
 ![The assembled v11 prototype with its mesh heart, white chassis, and red acrylic legs](media/v11-physical.jpg)
 
@@ -88,7 +88,7 @@ Jaclyn hand-wove sculpture mesh into a heart-shaped volume and added PCB tubes a
 
 The team studied the gait on the toy and used the MakerWorld print as a reference for the crank and clip joints. They kept the linkage geometry and tested laser-cut leg parts. When the acrylic clips snapped, the team switched back to printed C-clip arms. Viktor developed a center body with separate motor-to-crank drives so one side could slow relative to the other. He moved from a two-phase drive with 180° spacing to three stations phased 120° apart to spread out the footfalls.
 
-[Watch the yellow walker floor test](videos/early-walker-floor-test.mp4) and the [bench test of the early chassis](videos/early-walker-bench-test.mp4). The [early prototype frame sheet](media/video-frames-3.jpg) also shows the yellow walker carrying the mesh heart in IMG_8440.
+[Watch the yellow walker floor test](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/early-walker-floor-test.mp4) and the [bench test of the early chassis](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/early-walker-bench-test.mp4). The [early prototype frame sheet](media/video-frames-3.jpg) also shows the yellow walker carrying the mesh heart in IMG_8440.
 
 ### Eleven CAD revisions
 
@@ -144,7 +144,7 @@ Vasudha helped assemble the custom mechanism and joined Demi and Viktor to assem
 
 | Item | File |
 |---|---|
-| Print plates | [V11 print plates ZIP](design/v11/downloads/v11-print-plates.zip). This contains the five color-grouped H2D projects from the build and the separately labeled X2D reprint plates. |
+| Print plates | [V11 print plates ZIP](https://github.com/LaboriouslyExquisite/Interactive-Lab-Hub/raw/743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/design/v11/downloads/v11-print-plates.zip). This contains the five color-grouped H2D projects from the build and the separately labeled X2D reprint plates. |
 | Assembly and placement | [Illustrated assembly guide](design/v11/ASSEMBLY_GUIDE.md), [animated offline viewer](design/v11/View_robot.html) |
 | Editable geometry | [Chassis STEP](design/v11/CAD/Heart_Spider_v11_chassis.step), [parametric CAD and validation files ZIP](design/v11/downloads/v11-cad-source.zip), [main chassis script](design/v11/source/heart_chassis.py) |
 | Final laser patterns | [Inner](design/v11/final-laser/Inner.svg), [Middle](design/v11/final-laser/Middle.svg), [Outer](design/v11/final-laser/Outer.svg). Four complete leg sets per file, 48 acrylic pieces total. Use 100% scale and check fit on the actual material. |
@@ -177,29 +177,29 @@ The first two clips show separate trials with people outside the team. Both show
 
 | Video | Test shown |
 |---|---|
-| **[Participant reaches toward the heart](videos/v11-visitor-hard-floor-test.mp4)** | A crouching participant holds out a hand as the robot steps and changes heading. The robot tips at about 0:05–0:06. IMG_2323, 9 seconds. |
-| [Second participant floor trial](videos/v11-visitor-second-floor-test.mp4) | The heart moves across the floor near a crouching participant, who extends a hand as it passes and reaches toward it near the end. IMG_2321, 11 seconds. |
-| [Presentation floor run on grey concrete](videos/v11-showcase-floor-demo.mp4) | The robot is positioned on the floor while people watch. They give it room and it takes steps. IMG_2320, 17 seconds. |
-| [Tabletop viewing and discussion](videos/v11-visitor-tabletop.mp4) | People gather around the assembled heart and inspect its components and earlier build pieces. IMG_2317, 8 seconds. |
-| [V11 interaction on grey concrete](videos/v11-grey-concrete-interaction.mp4) | People walk alongside the finished heart and reach toward it as it moves. IMG_8621, 21 seconds. |
-| [Reaching toward the heart](videos/v11-grey-concrete-reach-test.mp4) | A person repeatedly extends a hand as the robot moves near the wall. IMG_8625, 22 seconds. |
-| [Kneeling beside the heart](videos/v11-grey-concrete-kneeling-test.mp4) | A person kneels near the robot and reaches toward it. IMG_8631, 25 seconds. |
-| [Setting the heart down](videos/v11-placement-and-close-up.mp4) | A person positions the assembled heart and the camera moves in for a closer view. IMG_8601, 15 seconds. |
-| [Chassis and heart cage close-up](videos/v11-chassis-and-shell-close-up.mp4) | A handheld view shows the finished shell, electronics, and leg assemblies. IMG_8633, 21 seconds. |
-| [V11 carpet trial](videos/v11-carpet-trial.mp4) | A low-angle view shows the chassis in different positions and headings on carpet. IMG_8639, 38 seconds. |
-| [Separate v11 walking test on the tan floor](videos/v11-chassis-floor-test.mp4) | The assembled chassis is set down near glass doors and walks across the tan floor. IMG_2296, 24 seconds. |
-| [Yellow walker floor test](videos/early-walker-floor-test.mp4) | Walk and turn test with the early yellow chassis and exposed wiring. Source clip IMG_8467. |
-| [Early chassis bench test](videos/early-walker-bench-test.mp4) | Hands-on adjustments to the yellow walker and its electronics. Source clip IMG_2149. |
-| [Motor bench test](videos/motor-bench-test.mp4) | Close view of the yellow gear motors and wiring on the bench. Source clip IMG_2147. |
+| **[Participant reaches toward the heart](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-visitor-hard-floor-test.mp4)** | A crouching participant holds out a hand as the robot steps and changes heading. The robot tips at about 0:05–0:06. IMG_2323, 9 seconds. |
+| [Second participant floor trial](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-visitor-second-floor-test.mp4) | The heart moves across the floor near a crouching participant, who extends a hand as it passes and reaches toward it near the end. IMG_2321, 11 seconds. |
+| [Presentation floor run on grey concrete](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-showcase-floor-demo.mp4) | The robot is positioned on the floor while people watch. They give it room and it takes steps. IMG_2320, 17 seconds. |
+| [Tabletop viewing and discussion](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-visitor-tabletop.mp4) | People gather around the assembled heart and inspect its components and earlier build pieces. IMG_2317, 8 seconds. |
+| [V11 interaction on grey concrete](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-grey-concrete-interaction.mp4) | People walk alongside the finished heart and reach toward it as it moves. IMG_8621, 21 seconds. |
+| [Reaching toward the heart](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-grey-concrete-reach-test.mp4) | A person repeatedly extends a hand as the robot moves near the wall. IMG_8625, 22 seconds. |
+| [Kneeling beside the heart](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-grey-concrete-kneeling-test.mp4) | A person kneels near the robot and reaches toward it. IMG_8631, 25 seconds. |
+| [Setting the heart down](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-placement-and-close-up.mp4) | A person positions the assembled heart and the camera moves in for a closer view. IMG_8601, 15 seconds. |
+| [Chassis and heart cage close-up](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-chassis-and-shell-close-up.mp4) | A handheld view shows the finished shell, electronics, and leg assemblies. IMG_8633, 21 seconds. |
+| [V11 carpet trial](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-carpet-trial.mp4) | A low-angle view shows the chassis in different positions and headings on carpet. IMG_8639, 38 seconds. |
+| [Separate v11 walking test on the tan floor](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-chassis-floor-test.mp4) | The assembled chassis is set down near glass doors and walks across the tan floor. IMG_2296, 24 seconds. |
+| [Yellow walker floor test](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/early-walker-floor-test.mp4) | Walk and turn test with the early yellow chassis and exposed wiring. Source clip IMG_8467. |
+| [Early chassis bench test](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/early-walker-bench-test.mp4) | Hands-on adjustments to the yellow walker and its electronics. Source clip IMG_2149. |
+| [Motor bench test](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/motor-bench-test.mp4) | Close view of the yellow gear motors and wiring on the bench. Source clip IMG_2147. |
 
 ### Participant observations and follow-up
 
 | Trial | Observation |
 |---|---|
-| [First floor trial, IMG_2323](videos/v11-visitor-hard-floor-test.mp4) | The participant reaches forward during the first few seconds. At about 0:05–0:06, the robot tips and stays tilted for the rest of the clip. |
-| [Second floor trial, IMG_2321](videos/v11-visitor-second-floor-test.mp4) | At about 0:05, the participant extends a hand toward the walking heart. Near 0:10 they reach down toward it. The reaching gesture appeared in another trial without an initial explanation. |
-| [Hallway interaction, IMG_8621](videos/v11-grey-concrete-interaction.mp4) | Walking alongside the heart and reaching from different positions give another view of how people tried to get its attention. [Timestamped frames](media/video-frames-1.jpg) |
-| Carpet trial, IMG_8639, 0:09–0:35 | The v11 chassis appears at different positions and headings on carpet. This records a second surface for comparison. [Watch the carpet trial](videos/v11-carpet-trial.mp4) |
+| [First floor trial, IMG_2323](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-visitor-hard-floor-test.mp4) | The participant reaches forward during the first few seconds. At about 0:05–0:06, the robot tips and stays tilted for the rest of the clip. |
+| [Second floor trial, IMG_2321](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-visitor-second-floor-test.mp4) | At about 0:05, the participant extends a hand toward the walking heart. Near 0:10 they reach down toward it. The reaching gesture appeared in another trial without an initial explanation. |
+| [Hallway interaction, IMG_8621](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-grey-concrete-interaction.mp4) | Walking alongside the heart and reaching from different positions give another view of how people tried to get its attention. [Timestamped frames](media/video-frames-1.jpg) |
+| Carpet trial, IMG_8639, 0:09–0:35 | The v11 chassis appears at different positions and headings on carpet. This records a second surface for comparison. [Watch the carpet trial](https://cdn.jsdelivr.net/gh/LaboriouslyExquisite/Interactive-Lab-Hub@743a7276199d72d756871c7204dd472e08499ef2/Final%20Project/videos/v11-carpet-trial.mp4) |
 
 ### Changes after testing
 
