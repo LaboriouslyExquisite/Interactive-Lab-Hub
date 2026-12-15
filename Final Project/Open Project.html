@@ -1,0 +1,751 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Frankenstein Heart Wants a Hug</title><style>
+:root { color-scheme: light; --ink:#221c1a; --muted:#5f5350; --accent:#832d3b; --line:#e1d8d4; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f6f3ef; color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:clamp(20px,5vw,64px); background:#fff; }
+h1,h2,h3 { line-height:1.18; }
+h1 { font-size:clamp(34px,6vw,62px); letter-spacing:-.045em; margin:0 0 .4em; }
+h2 { font-size:clamp(24px,4vw,36px); margin-top:1.6em; padding-top:.45em; border-top:2px solid var(--accent); }
+h3 { margin-top:1.4em; }
+a { color:var(--accent); text-underline-offset:.15em; }
+p,ul { margin-block:.7em; }
+img { max-width:100%; height:auto; vertical-align:middle; border-radius:4px; }
+main > p > img { display:block; max-height:620px; object-fit:contain; margin-inline:auto; }
+table { width:100%; border-collapse:collapse; margin-block:1em; font-size:.95rem; }
+th,td { padding:.55em .65em; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+th { background:#f5eeec; }
+video { width:100%; max-height:350px; background:#211a19; border-radius:6px; }
+.lead-video video { max-height:520px; display:block; }
+.lead-video { margin:1.4em 0; }
+.players { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; margin:1.4em 0; }
+figure { margin:0; }
+figcaption { color:var(--muted); text-align:center; font-size:.95rem; }
+</style></head><body><main><h1 id="the-frankenstein-heart-wants-a-hug">The Frankenstein Heart Wants
+a Hug</h1>
+<p><strong>Interactive Devices final project · Jaclyn Pham, Viktor
+Radev, Demi Hu, and Vasudha</strong></p>
+<p>The Frankenstein Heart is a walking sculpture that seeks human
+warmth. When someone holds out a hand or stands nearby, the sculpture
+can turn and walk toward the warmth. The team combined Jaclyn’s woven
+heart cage and first walking prototype, Viktor’s twelve-leg chassis,
+Demi’s heat-sensing and drive controls, and final assembly by Vasudha,
+Demi, and Viktor. The finished heart was tested with people outside the
+team.</p>
+<p><a href="videos/v11-visitor-hard-floor-test.mp4">V11 user test with
+people outside the team</a> · <a
+href="videos/v11-showcase-floor-demo.mp4">Presentation floor run</a> ·
+<a href="https://www.youtube.com/watch?v=UF-X_p3PvVo">Showcase video
+linked by Jaclyn</a></p>
+<p><a download href="design/v11/downloads/v11-print-plates.zip">Download the v11
+print plates</a> · <a href="design/v11/Assembly_Guide.html">Open the
+illustrated assembly guide</a></p>
+<p><img src="media/v11-physical.jpg"
+alt="The assembled v11 prototype with its mesh heart, white chassis, and red acrylic legs" /></p>
+<p><em>The v11 build at the end of fabrication and testing. The mesh
+heart sits between the printed chassis wings, with the thermal camera
+and display above the leg mechanism.</em></p>
+<h3 id="team-and-contributions">Team and contributions</h3>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jaclyn Pham</td>
+<td>Created the concept storyboard, wove and fitted the heart cage,
+built the first moving model, tested a single-crank mechanism, and
+documented the project and showcase.</td>
+</tr>
+<tr>
+<td>Viktor Radev</td>
+<td>Designed the custom chassis and linkages through v11, prepared CAD
+and fabrication files, troubleshot the prototypes, and assembled the
+final build with Vasudha and Demi.</td>
+</tr>
+<tr>
+<td>Demi Hu</td>
+<td>Developed the thermal scan, camera sweep, OLED heat display, and
+steering firmware. Tuned the drive during testing and helped assemble
+the final robot.</td>
+</tr>
+<tr>
+<td>Vasudha</td>
+<td>Helped assemble the custom mechanism and worked with Viktor and Demi
+to put together the final v11 robot.</td>
+</tr>
+</tbody>
+</table>
+<p><a
+href="https://github.com/jaclynpham/Jaclyn-Lab-Hub/blob/Fall2026/moving%20heart/README.md">Jaclyn’s
+project write-up</a> · <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/tree/Fall2026/Final">Demi’s
+project repository</a></p>
+<h2 id="1-project-plan">1. Project plan</h2>
+<h3 id="big-idea">Big idea</h3>
+<p>The team wanted the heart to feel like a creature asking for
+closeness. A visitor can stand nearby or hold out a hand and watch how
+the heart responds. Jaclyn’s storyboard also imagined the heart breaking
+apart and resuming its search after someone put it back together. That
+repair was part of the original story about vulnerability and
+connection. For the presentation, the team focused on walking and
+turning, getting the thermal camera and display working on the chassis,
+and fitting the sculpted heart to the base.</p>
+<p><img src="media/concept-storyboard.png"
+alt="The Frankenstein Heart Wants a Hug concept slide, showing a walking heart and parts separated beside it" /></p>
+<p><em>Jaclyn Pham’s concept storyboard from page 6 of Frankenstein
+Immortals. The renderings illustrate the proposed interaction.</em></p>
+<h3 id="build-timeline">Build timeline</h3>
+<p>The course scheduled concepts for November 9, team formation for
+November 11, working sessions for November 16 and 18, the functional
+check-off during the week of December 1, the showcase for December 7,
+and the write-up for December 14.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What the team did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concept and sketches</td>
+<td>Jaclyn developed the storyboard. The team explored warmth as the
+interaction and drew the sensor layout, motors, supports, bearings, and
+leg pivots.</td>
+</tr>
+<tr>
+<td>Heart cage and first physical prototype</td>
+<td>Jaclyn built the cage and first moving mechanism. The team used a
+yellow Strandbeest-style toy to see how a crank and repeated linkages
+produce a walking gait and tried carrying the mesh heart on the early
+mechanism.</td>
+</tr>
+<tr>
+<td>Printable reference</td>
+<td>Printed a <a
+href="https://makerworld.com/en/models/1265317-spider-robot">Spider
+Robot from MakerWorld</a> to study printable joints, frame layout, and
+how the crank couples to the legs.</td>
+</tr>
+<tr>
+<td>Custom design</td>
+<td>Viktor used both builds as references for the custom chassis. Across
+11 revisions, he split the left and right drives, adjusted stance and
+spacing, and developed a frame around the sculpted heart.</td>
+</tr>
+<tr>
+<td>Electronics development</td>
+<td>Demi tested the thermal sensor and pan servo, mapped readings to the
+OLED, and connected the selected heat direction to the two motors.</td>
+</tr>
+<tr>
+<td>Fabrication and presentation</td>
+<td>The team selected v11 to print and laser-cut. Vasudha, Demi, and
+Viktor assembled the final robot. The team presented it on December 7
+and collected floor and hallway footage.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Parts needed</th>
+<th>What to gather</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early prototypes</td>
+<td>Yellow walking toy and MakerWorld spider prints.</td>
+</tr>
+<tr>
+<td>V11 frame and legs</td>
+<td>PLA for the printed chassis, wings, cranks, rods, spacers, and arms.
+Nominal 3 mm red acrylic for 12 leg assemblies, four links per leg.</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Two outer ball bearings, chassis fasteners, and 48 Chicago screw
+sets. The assembly guide specifies 24 sets with 8 mm barrels and 24 with
+6 mm barrels for its reference stack.</td>
+</tr>
+<tr>
+<td>Electronics</td>
+<td>ESP32, DRV8833 dual motor driver, two TT gear motors, AMG8833
+thermal sensor, pan servo, SSD1306 OLED, wiring, and an external
+supply.</td>
+</tr>
+<tr>
+<td>Heart cage</td>
+<td>Sculpture mesh, PCB tubes, and beads, as documented by Jaclyn.</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="design/v11/Assembly_Guide.html">assembly guide</a> and
+<a download href="design/v11/plate_manifest.csv">print plate manifest</a> for
+counts and placement.</p>
+<p><strong>Fallback for the updated plan.</strong> If the assembled
+heart cannot sustain a floor run, demonstrate the thermal sensor and
+OLED on the bench and use the early walker to show the gait. Run the v11
+chassis on a support to show how the cranks and legs move without
+loading the linkage.</p>
+<h2 id="2-functioning-project">2. Functioning project</h2>
+<p>The main technical loop is <strong>warmth → thermal scan → target
+heading → differential motor drive → turn and walk</strong>. The
+presented v11 build has 12 legs across two independently driven wings.
+Each wing has three crank stations phased 120° apart, and each station
+drives a pair of legs. The red acrylic links pivot around fixed rods,
+and white printed arms clip to the moving crank pins. Driving the wings
+at different speeds changes the robot’s heading. The thermal camera and
+OLED sit above the chassis, where visitors can see the scan and
+display.</p>
+<p><strong>How visitors interact with it.</strong> Visitors can give the
+robot room to move, then hold out a hand or stand to one side of the
+camera. The OLED builds a picture from heat readings as the camera
+sweeps. During testing, the screen helped visitors see what the heart
+was responding to.</p>
+<p>The videos and test observations are in Section 5.</p>
+<h2 id="3-documentation-of-the-design-process">3. Documentation of the
+design process</h2>
+<h3 id="original-hand-sketches">Original hand sketches</h3>
+<p>The team drew these by hand during the initial exploration. The
+top-down sketch places a person near a moving heart and considers
+multiple thermal sensors, a distance sensor, and a magnetic break-apart
+mechanism. Other drawings explore outboard gears, motors under the
+electronics, end bearings, a fixed leg rod, and the change from eight to
+twelve legs.</p>
+<table>
+<thead>
+<tr>
+<th>Interaction layout</th>
+<th>Linkage and leg count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="media/sketch-interaction.jpg"><img
+src="media/sketch-interaction.jpg"
+alt="Top-down hand sketch of heat sensors, distance sensing, and a person" /></a></td>
+<td><a href="media/sketch-linkage.jpg"><img
+src="media/sketch-linkage.jpg"
+alt="Hand sketch exploring leg linkage geometry and moving from eight to twelve legs" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>End gears and supports</th>
+<th>Centered motors and electronics</th>
+<th>Crank, bearings, and fixed rod</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="media/sketch-gears.jpg"><img src="media/sketch-gears.jpg"
+alt="End gears, supports, and inboard motors" /></a></td>
+<td><a href="media/sketch-motors.jpg"><img src="media/sketch-motors.jpg"
+alt="Centered motors beneath an early Pi layout" /></a></td>
+<td><a href="media/sketch-axles.jpg"><img src="media/sketch-axles.jpg"
+alt="Outer bearings, central heart envelope, crankshaft, and parallel fixed rod" /></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="heart-cage-and-first-moving-model">Heart cage and first moving
+model</h3>
+<p>Jaclyn hand-wove sculpture mesh into a heart-shaped volume and added
+PCB tubes and beads. She adjusted the cage’s density and mounting points
+as she fitted it to the base. She also made the first moving model and
+tested the direction of a single crank. That early prototype helped
+define the problem for the custom chassis. To turn, the heart needed
+separate control of its two wings. <a
+href="https://github.com/jaclynpham/Jaclyn-Lab-Hub/tree/Fall2026/moving%20heart">Cage
+documentation and showcase photos</a> · <a
+href="https://github.com/jaclynpham/Jaclyn-Lab-Hub/blob/Fall2026/moving%20heart/strandbeest_leg.py">Single-crank
+prototype code</a>.</p>
+<h3 id="from-the-toy-to-a-custom-chassis">From the toy to a custom
+chassis</h3>
+<p>The team studied the gait on the toy and used the MakerWorld print as
+a reference for the crank and clip joints. They kept the linkage
+geometry and tested laser-cut leg parts. When the acrylic clips snapped,
+the team switched back to printed C-clip arms. Viktor developed a center
+body with separate motor-to-crank drives so one side could slow relative
+to the other. He moved from a two-phase drive with 180° spacing to three
+stations phased 120° apart to spread out the footfalls.</p>
+<p><a href="videos/early-walker-floor-test.mp4">Watch the yellow walker
+floor test</a> and the <a
+href="videos/early-walker-bench-test.mp4">bench test of the early
+chassis</a>. The <a href="media/video-frames-3.jpg">early prototype
+frame sheet</a> also shows the yellow walker carrying the mesh heart in
+IMG_8440.</p>
+<h3 id="eleven-cad-revisions">Eleven CAD revisions</h3>
+<table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>Mechanical decisions and results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>First checkpoint in Viktor’s custom chassis series, built around the
+working linkage from the preceding prototype.</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>Split the left and right drives around the existing eight-leg
+layout. Introduced pivot rods and captured collars to control side
+play.</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>Moved to 12 legs and three 120° crank stations per wing. Station
+pitch was 100 mm in the saved model.</td>
+</tr>
+<tr>
+<td>v4</td>
+<td>Opened the body for the hand-sculpted mesh heart and moved stations
+inward to 80 mm pitch.</td>
+</tr>
+<tr>
+<td>v5</td>
+<td>Narrowed the electronics tray, stacked boards over the motors, and
+raised the camera. Tightened station pitch to 72 mm. <a
+href="media/v5-cad.png">v5 CAD view</a></td>
+</tr>
+<tr>
+<td>v6</td>
+<td>Shaped the webs and rails around an anatomical visual language.
+Modeled solid chassis volume dropped by about 23% compared with v5. <a
+href="media/v6-cad.png">v6 CAD view</a></td>
+</tr>
+<tr>
+<td>v7</td>
+<td>Shortened the wings to a 57.80 mm station pitch. Kept separate
+rails, webs, crank sections, and rod sleeves. <a
+href="media/v7-cad.png">v7 CAD view</a></td>
+</tr>
+<tr>
+<td>v8</td>
+<td>Reached 50.50 mm station pitch and reduced nominal axial play at the
+fixed pivot. <a href="media/v8-cad.png">v8 CAD view</a></td>
+</tr>
+<tr>
+<td>v9</td>
+<td>Differentiated the left and right webs and rails with different ribs
+and openings. <a href="media/v9-cad.png">v9 CAD view</a></td>
+</tr>
+<tr>
+<td>v10</td>
+<td>Developed different acrylic outlines for the inner, middle, and
+outer legs while keeping their pivot geometry. <a
+href="media/v10-cad.png">v10 CAD view</a></td>
+</tr>
+<tr>
+<td><strong>v11</strong></td>
+<td>Reached 25 mm nominal station pitch, revised the rods, cranks,
+rails, and spacer stacks, and put the two printed drive arms on opposite
+faces of each leg. <strong>Selected, fabricated, tested, and
+presented.</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>v5 · Frame before the anatomical redesign</th>
+<th>v6 · Anatomical frame</th>
+<th>v10 · Different leg profiles by bay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="media/v5-cad.png"><img src="media/v5-cad.png"
+alt="v5 CAD with straight rails and flat frame supports" /></a></td>
+<td><a href="media/v6-cad.png"><img src="media/v6-cad.png"
+alt="v6 CAD with contoured ribs and forked supports" /></a></td>
+<td><a href="media/v10-cad.png"><img src="media/v10-cad.png"
+alt="v10 CAD with distinct leg outlines for each bay" /></a></td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/v11-cad.png"
+alt="Final v11 CAD showing the compact frame, camera mount, and twelve-leg linkage" /></p>
+<p><em>V11 CAD before adding the mesh shell. The 25 mm station pitch and
+0.80 mm minimum sampled CAD frame clearance are model results. Real
+builds still depend on tolerances, fasteners, flex, and fit.</em></p>
+<h3 id="electronics-development-and-integration">Electronics development
+and integration</h3>
+<p>Demi developed the electronics in stages. The early scripts explored
+thermal readings, calibration, and servo movement. The integrated ESP32
+sketch used the strongest heat reading to choose a heading, drew a heat
+panorama on the OLED, and sent separate commands to the two wing motors.
+This connected the sensor to the physical interaction. During testing,
+Demi refined the scan and drive, including the removal of repeated motor
+starts and stops after brownouts. <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/tree/Fall2026/Final">Demi’s
+thermal scan, calibration, and firmware files</a>.</p>
+<h3 id="final-assembly-and-fabrication-fixes">Final assembly and
+fabrication fixes</h3>
+<p>Vasudha helped assemble the custom mechanism and joined Demi and
+Viktor to assemble the final v11 robot. The build brought together the
+two printed wings and twelve acrylic legs, Jaclyn’s hand-woven cage, and
+Demi’s camera, display, and motor controls. The assembled robot exposed
+several fit and grip problems that were harder to see while working on
+individual parts. <a href="design/v11/Assembly_Guide.html">V11 assembly
+guide</a>.</p>
+<ul>
+<li><strong>Legs wobbled, shifted sideways, or caught.</strong> The team
+adjusted the sleeve and collar stacks on the fixed rods and changed the
+order of the crank clips to move a joint away from the frame. The A/B
+rod lengths and mirrored stacks became important assembly checks.</li>
+<li><strong>The pivot needed to hold together and spin.</strong> Screws
+and nuts projected into nearby parts. Chicago screws gave a flatter
+profile and smooth running surface, but some loosened and one mixed
+acrylic-and-printed stack was too thick for the posts on hand. Printed
+pins fit the stack more closely, but caps could come off even when
+glued.</li>
+<li><strong>The first layers on some printed arms were
+incomplete.</strong> The team tried brims, slower first layers, and a
+flat 2 mm arm variant. For the acrylic pivots, a physical fit trial led
+to 3.30 mm holes. The final laser files are separated by bay, with black
+marking for etching and red contours for cutting.</li>
+<li><strong>Frame alignment and floor grip mattered.</strong> The
+separate web and rail parts were difficult to hold parallel. Some
+drilled holes split the print. Heat-shrink socks gave the acrylic feet a
+grippier contact surface. A future version could use continuous tie rods
+or a one-piece frame, and a hand-crank access point would make setup
+easier.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Sorting and assembly</th>
+<th>First-layer failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/v11-assembly.jpg"
+alt="Red acrylic leg sets and printed rods sorted on a labeled bench layout" /></td>
+<td><img src="media/first-layer.jpg"
+alt="Red drive arms with incomplete spans on a textured build plate" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-archive-of-code-and-design-patterns">4. Archive of code and
+design patterns</h2>
+<h3 id="tools-used">Tools used</h3>
+<ul>
+<li><strong>Python and build123d</strong> for parametric CAD. The <a
+href="design/v11/downloads/v11-cad-source.zip">v11 source ZIP</a>
+includes the chassis, crank, and linkage geometry and the scripts for
+exporting STEP and 3MF files.</li>
+<li><strong>NumPy and SciPy</strong> for assembly poses, linkage motion,
+clearance, and stance checks. <strong>lib3mf</strong> was used to verify
+the exported print plates.</li>
+<li><strong>Bambu Studio</strong> for arranging and slicing the 3MF
+print plates. <strong>SVG</strong> files supplied the acrylic laser-cut
+and etch patterns.</li>
+<li><strong>Cirkit Designer</strong> for the team wiring diagram.</li>
+</ul>
+<h3 id="final-mechanical-design--v11">Final mechanical design — v11</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Print plates</td>
+<td><a download href="design/v11/downloads/v11-print-plates.zip">V11 print plates
+ZIP</a>. This contains the five color-grouped H2D projects from the
+build and the separately labeled X2D reprint plates.</td>
+</tr>
+<tr>
+<td>Assembly and placement</td>
+<td><a href="design/v11/Assembly_Guide.html">Illustrated assembly
+guide</a>, <a href="design/v11/View_robot.html">animated offline
+viewer</a></td>
+</tr>
+<tr>
+<td>Editable geometry</td>
+<td><a download href="design/v11/CAD/Heart_Spider_v11_chassis.step">Chassis
+STEP</a>, <a download href="design/v11/downloads/v11-cad-source.zip">parametric
+CAD and validation files ZIP</a>, <a
+href="design/v11/source/heart_chassis.py">main chassis script</a></td>
+</tr>
+<tr>
+<td>Final laser patterns</td>
+<td><a download href="design/v11/final-laser/Inner.svg">Inner</a>, <a
+href="design/v11/final-laser/Middle.svg">Middle</a>, <a
+href="design/v11/final-laser/Outer.svg">Outer</a>. Four complete leg
+sets per file, 48 acrylic pieces total. Use 100% scale and check fit on
+the actual material.</td>
+</tr>
+<tr>
+<td>Electronics</td>
+<td><a href="media/frankenstein-wiring.png">Team wiring diagram</a>, <a
+href="firmware/Electronics_Setup.html">electronics setup and firmware notes</a>, <a
+href="firmware/frankensteinheart/frankensteinheart.ino">Demi’s archived
+Arduino sketch</a></td>
+</tr>
+<tr>
+<td>Heart cage and earlier mechanism</td>
+<td><a
+href="https://github.com/jaclynpham/Jaclyn-Lab-Hub/tree/Fall2026/moving%20heart">Jaclyn’s
+cage build and showcase photos</a>, <a
+href="https://github.com/jaclynpham/Jaclyn-Lab-Hub/blob/Fall2026/moving%20heart/strandbeest_leg.py">single-crank
+prototype code</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build order.</strong> Cut and sort the acrylic by bay. Print
+the chassis, mounts, wings, crank sections, rods, spacers, and arms. Fit
+one wing and hand-turn it through a full revolution before repeating on
+the other side. Mount and wire the motors, servo, sensor, and OLED, then
+fit the mesh heart and check that it clears the drivetrain and the
+camera sweep.</p>
+<p><strong>Print the five H2D projects once each.</strong> Extract the
+plate ZIP, then open the individual 3MF files in its
+<strong>H2D</strong> folder as projects in Bambu Studio. The saved
+projects retain the brim, first-layer settings, and color groupings. The
+<strong>X2D-reprints</strong> folder contains the flat A–K and D–K arms,
+replacement spacers, and A/B pivot rods. Use the relevant reprint if
+needed. The flat arms change the fastener stack, so measure the
+assembled pivot before choosing barrel length.</p>
+<p><strong>Cut and dry-fit one leg first.</strong> Use the 3.30 mm
+Inner, Middle, and Outer patterns linked in the table. Each final SVG
+contains four complete leg sets. Check that the hardware fits the test
+leg and that the crank turns freely before cutting and assembling all
+twelve legs.</p>
+<p><strong>Bring up one subsystem at a time.</strong> Follow the <a
+href="design/v11/Assembly_Guide.html">assembly guide</a> for mirrored rod
+placement, crank phasing, and clip order. Use the <a
+href="firmware/Electronics_Setup.html">electronics notes</a> to check the sensor and
+display against the archived sensing sketch before testing both drives
+under load. Refer to the <a
+href="https://github.com/jaclynpham/Jaclyn-Lab-Hub/tree/Fall2026/moving%20heart">heart
+cage documentation</a> for the hand-woven shell and its fit on the
+chassis.</p>
+<h3 id="electronics-and-firmware">Electronics and firmware</h3>
+<p>The archived <code>frankensteinheart.ino</code> shows how the AMG8833
+scan picks a target direction, fills the OLED panorama, and steers with
+the two motors. It stops the motors during a scan, then commands a
+two-second walking burst when it finds a target above 22 °C. The <a
+href="firmware/Electronics_Setup.html">electronics notes</a> describe that revision’s
+pin assignments, libraries, and display settings.</p>
+<p>The team ran Demi’s <code>heart2.ino</code> at the showcase. In that
+version, she removed the repeated motor start and stop cycle after the
+robot began browning out after a few runs. Demi’s lab repository
+documents the sensing sketch and the earlier thermal-sensing,
+calibration, and servo experiments. <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/tree/Fall2026/Final">Demi’s
+code archive</a> · <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/blob/9e04b542281b3d916cab94a5e6a3b58041d1b38d/Final/frankensteinheart/frankensteinheart.ino">Pinned
+sensing sketch</a>.</p>
+<h2 id="5-testing-with-people-and-video-evidence">5. Testing with people
+and video evidence</h2>
+<h3 id="test-setup-and-visitor-response">Test setup and visitor
+response</h3>
+<p>The team tested the heart with people outside the project. The robot
+crawled while the team stood back and watched how visitors approached it
+on their own. Several people came closer and held out a hand. The team
+then showed visitors how the OLED fills in from heat readings. Seeing
+the display helped them connect their gestures to the heart’s search for
+warmth.</p>
+<h3 id="recorded-trials">Recorded trials</h3>
+<p>The first two clips show separate trials with people outside the
+team. Both show a person crouching near the heart and extending a hand.
+The first trial ends with the chassis tipped on its side. <a
+href="https://www.youtube.com/watch?v=UF-X_p3PvVo">Open the showcase
+video linked by Jaclyn</a>.</p><figure class="lead-video"><video controls playsinline preload="metadata" aria-label="Participant reaches toward the heart" poster="media/v11-visitor-test-poster.jpg" src="videos/v11-visitor-hard-floor-test.mp4"></video><figcaption>Participant reaches toward the heart · 9 seconds</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Video</th>
+<th>Test shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="videos/v11-visitor-hard-floor-test.mp4">Participant
+reaches toward the heart</a></strong></td>
+<td>A crouching participant holds out a hand as the robot steps and
+changes heading. The robot tips at about 0:05–0:06. IMG_2323, 9
+seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-visitor-second-floor-test.mp4">Second
+participant floor trial</a></td>
+<td>The heart moves across the floor near a crouching participant, who
+extends a hand as it passes and reaches toward it near the end.
+IMG_2321, 11 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-showcase-floor-demo.mp4">Presentation floor run
+on grey concrete</a></td>
+<td>The robot is positioned on the floor while people watch. They give
+it room and it takes steps. IMG_2320, 17 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-visitor-tabletop.mp4">Tabletop viewing and
+discussion</a></td>
+<td>People gather around the assembled heart and inspect its components
+and earlier build pieces. IMG_2317, 8 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-grey-concrete-interaction.mp4">V11 interaction
+on grey concrete</a></td>
+<td>People walk alongside the finished heart and reach toward it as it
+moves. IMG_8621, 21 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-grey-concrete-reach-test.mp4">Reaching toward
+the heart</a></td>
+<td>A person repeatedly extends a hand as the robot moves near the wall.
+IMG_8625, 22 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-grey-concrete-kneeling-test.mp4">Kneeling beside
+the heart</a></td>
+<td>A person kneels near the robot and reaches toward it. IMG_8631, 25
+seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-placement-and-close-up.mp4">Setting the heart
+down</a></td>
+<td>A person positions the assembled heart and the camera moves in for a
+closer view. IMG_8601, 15 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-chassis-and-shell-close-up.mp4">Chassis and
+heart cage close-up</a></td>
+<td>A handheld view shows the finished shell, electronics, and leg
+assemblies. IMG_8633, 21 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-carpet-trial.mp4">V11 carpet trial</a></td>
+<td>A low-angle view shows the chassis in different positions and
+headings on carpet. IMG_8639, 38 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-chassis-floor-test.mp4">Separate v11 walking
+test on the tan floor</a></td>
+<td>The assembled chassis is set down near glass doors and walks across
+the tan floor. IMG_2296, 24 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/early-walker-floor-test.mp4">Yellow walker floor
+test</a></td>
+<td>Walk and turn test with the early yellow chassis and exposed wiring.
+Source clip IMG_8467.</td>
+</tr>
+<tr>
+<td><a href="videos/early-walker-bench-test.mp4">Early chassis bench
+test</a></td>
+<td>Hands-on adjustments to the yellow walker and its electronics.
+Source clip IMG_2149.</td>
+</tr>
+<tr>
+<td><a href="videos/motor-bench-test.mp4">Motor bench test</a></td>
+<td>Close view of the yellow gear motors and wiring on the bench. Source
+clip IMG_2147.</td>
+</tr>
+</tbody>
+</table>
+<div class="players"><figure><video controls playsinline preload="metadata" aria-label="Second participant floor trial" src="videos/v11-visitor-second-floor-test.mp4"></video><figcaption>Second participant floor trial</figcaption></figure><figure><video controls playsinline preload="metadata" aria-label="Presentation floor run on grey concrete" src="videos/v11-showcase-floor-demo.mp4"></video><figcaption>Presentation floor run on grey concrete</figcaption></figure><figure><video controls playsinline preload="metadata" aria-label="Tabletop viewing and discussion" src="videos/v11-visitor-tabletop.mp4"></video><figcaption>Tabletop viewing and discussion</figcaption></figure></div><h3 id="participant-observations-and-follow-up">Participant observations
+and follow-up</h3>
+<table>
+<thead>
+<tr>
+<th>Trial</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="videos/v11-visitor-hard-floor-test.mp4">First floor trial,
+IMG_2323</a></td>
+<td>The participant reaches forward during the first few seconds. At
+about 0:05–0:06, the robot tips and stays tilted for the rest of the
+clip.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-visitor-second-floor-test.mp4">Second floor
+trial, IMG_2321</a></td>
+<td>At about 0:05, the participant extends a hand toward the walking
+heart. Near 0:10 they reach down toward it. The reaching gesture
+appeared in another trial without an initial explanation.</td>
+</tr>
+<tr>
+<td><a href="videos/v11-grey-concrete-interaction.mp4">Hallway
+interaction, IMG_8621</a></td>
+<td>Walking alongside the heart and reaching from different positions
+give another view of how people tried to get its attention. <a
+href="media/video-frames-1.jpg">Timestamped frames</a></td>
+</tr>
+<tr>
+<td>Carpet trial, IMG_8639, 0:09–0:35</td>
+<td>The v11 chassis appears at different positions and headings on
+carpet. This records a second surface for comparison. <a
+href="videos/v11-carpet-trial.mp4">Watch the carpet trial</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="changes-after-testing">Changes after testing</h3>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Change and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On the first run, the heart moved, but the scan took too long and
+the turn was too slow.</td>
+<td>The team shortened the scan and ran it more often so the controller
+could update its heading sooner. The assessment was based on
+observation.</td>
+</tr>
+<tr>
+<td>During the showcase, the motors stopped. The team suspected commands
+below roughly 100 were too weak to keep a loaded crankshaft
+turning.</td>
+<td>The team raised the minimum motor command until the crankshaft kept
+turning. The walker resumed moving after the adjustment.</td>
+</tr>
+<tr>
+<td>Repeated motor starts and stops were followed by brownouts after
+several runs.</td>
+<td>Demi removed that cycle in <code>heart2.ino</code>, the firmware
+used at the showcase.</td>
+</tr>
+</tbody>
+</table>
+<p>The footage shows people reaching toward the heart and the walker
+changing position. The tip in the hard-floor interaction shows a
+stability limit. Matching each turn to a heat target would require
+synchronized readings and motor commands.</p>
+<h2 id="6-lessons-from-the-build">6. Lessons from the build</h2>
+<p>The hardest mechanical problem was getting twelve legs to work
+together while the chassis turned. A single linkage could step on the
+bench even when the complete assembly would bind. Assembling one wing
+and turning the crank by hand exposed where the spacers, clips, and
+pivots needed more clearance.</p>
+<p>The visitor tests also showed what the interaction needed from each
+part of the build. The cage gave people a recognizable creature to
+approach, the moving chassis prompted them to reach out, and the OLED
+helped explain why the heart would turn. A future iteration could test
+one complete crank station under the weight of the shell and electronics
+before cutting all twelve leg sets. Filming the visitor and OLED while
+logging motor commands would help explain how the robot responds when a
+visitor moves.</p>
+</main></body></html>

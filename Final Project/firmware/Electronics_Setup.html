@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heart electronics and firmware</title><style>
+:root { color-scheme: light; --ink:#221c1a; --muted:#5f5350; --accent:#832d3b; --line:#e1d8d4; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f6f3ef; color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:clamp(20px,5vw,64px); background:#fff; }
+h1,h2,h3 { line-height:1.18; }
+h1 { font-size:clamp(34px,6vw,62px); letter-spacing:-.045em; margin:0 0 .4em; }
+h2 { font-size:clamp(24px,4vw,36px); margin-top:1.6em; padding-top:.45em; border-top:2px solid var(--accent); }
+h3 { margin-top:1.4em; }
+a { color:var(--accent); text-underline-offset:.15em; }
+p,ul { margin-block:.7em; }
+img { max-width:100%; height:auto; vertical-align:middle; border-radius:4px; }
+main > p > img { display:block; max-height:620px; object-fit:contain; margin-inline:auto; }
+table { width:100%; border-collapse:collapse; margin-block:1em; font-size:.95rem; }
+th,td { padding:.55em .65em; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+th { background:#f5eeec; }
+video { width:100%; max-height:350px; background:#211a19; border-radius:6px; }
+.lead-video video { max-height:520px; display:block; }
+.lead-video { margin:1.4em 0; }
+.players { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; margin:1.4em 0; }
+figure { margin:0; }
+figcaption { color:var(--muted); text-align:center; font-size:.95rem; }
+</style></head><body><main><h1 id="heart-electronics-and-firmware">Heart electronics and
+firmware</h1>
+<p>Demi Hu wrote the firmware. Her <code>heart2.ino</code> ran at the
+showcase and removed the repeated motor starts and stops that had caused
+brownouts. The connections and steps below describe the <a
+href="frankensteinheart/frankensteinheart.ino">archived sensing
+sketch</a>. <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/blob/9e04b542281b3d916cab94a5e6a3b58041d1b38d/Final/frankensteinheart/frankensteinheart.ino">Pinned
+sensing sketch</a> · <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/tree/Fall2026/Final">Demi’s
+code archive</a>.</p>
+<h2 id="connections-in-the-archived-sketch">Connections in the archived
+sketch</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DRV8833 channel A</td>
+<td>AIN1 → GPIO 5, AIN2 → GPIO 6. The sketch reverses this motor’s
+direction.</td>
+</tr>
+<tr>
+<td>DRV8833 channel B</td>
+<td>BIN1 → GPIO 10, BIN2 → GPIO 9.</td>
+</tr>
+<tr>
+<td>Pan servo</td>
+<td>GPIO 11. The sketch commands angles from 0° to 120°, with 60° as
+center.</td>
+</tr>
+<tr>
+<td>AMG8833</td>
+<td>Shared I²C bus. The sketch tries address <code>0x69</code>, then
+<code>0x68</code>.</td>
+</tr>
+<tr>
+<td>SSD1306 OLED</td>
+<td>Shared I²C bus at <code>0x3C</code>. The sketch configures 128×32
+and rotates the image 180°.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the board’s default SDA and SCL pins. The sketch prints their
+GPIO numbers at startup. The <a
+href="../media/frankenstein-wiring.png">team wiring diagram</a> labels
+the display 128×64, so check the actual panel and final power
+connections against the bench build. The table records software
+assignments. Verify the board model, display size, power distribution,
+and driver enable connection on the physical robot.</p>
+<h2 id="setup-and-test">Setup and test</h2>
+<ol type="1">
+<li>Open the sketch in Arduino IDE and select the ESP32 board used for
+the build. Use an Arduino-ESP32 core with the pin-based
+<code>ledcAttach</code> API. Install Adafruit AMG88xx, Adafruit GFX
+Library, and Adafruit SSD1306 through Library Manager. <code>WiFi</code>
+and <code>Wire</code> come with the board core. The exact board and
+library versions used at the presentation are unrecorded here.</li>
+<li>Hold the chassis on a stable support with the feet clear for the
+first powered check. Use the Serial Monitor at <strong>115200
+baud</strong>. Send <code>s</code> to disable driving and check that the
+camera pans, reports temperatures, and draws a thermal panorama if the
+OLED is connected. Driving starts enabled on reset, so send
+<code>s</code> again after a restart.</li>
+<li>Move a warm target to either side of the sensor and check the
+reported angle. The scan compares the peak of the four center pixels at
+each angle. The archived sketch accepts a target above <strong>22
+°C</strong> and logs the angle. It stops the motors while scanning.</li>
+<li>With a clear, level test area, send <code>g</code> to resume. The
+archived sketch waits for a new scan and then steers with differential
+motor speed for up to <strong>two seconds</strong> per walking burst.
+Compare left, center, and right targets across separate scans. Send
+<code>s</code> to stop driving.</li>
+</ol>
+<p>The sketch also attempts a Wi-Fi connection and logs its status. The
+thermal scanning and driving loop continues without a Wi-Fi
+connection.</p>
+</main></body></html>
